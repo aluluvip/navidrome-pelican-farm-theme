@@ -1,0 +1,14 @@
+services:
+  navidrome:
+    image: ghcr.io/aluluvip/navidrome-pelican-farm-theme:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - "4533:4533"
+    environment:
+      TZ: Asia/Shanghai
+      ND_CONFIGFILE: /data/navidrome.toml
+    volumes:
+      - ./data:/data
+      # Keep the same in-container music path if migrating an existing navidrome.db
+      - /volume1/music:/volume1/music:ro

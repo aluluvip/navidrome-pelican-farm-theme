@@ -20,46 +20,41 @@ An original cozy pixel-farm theme for [Navidrome](https://www.navidrome.org/), f
 
 ## Compatibility / 兼容性
 
-The theme follows Navidrome's Material UI v4 theme structure and has been built and tested against **Navidrome 0.62.0**.
+The theme follows Navidrome's Material UI v4 theme structure and is continuously built against the latest official Navidrome release via GitHub Actions (verified on **Navidrome 0.62.0 – 0.65.0**).
 
-Navidrome themes are compiled into the web UI. Installing this theme therefore requires building Navidrome from source; copying the files into an already-installed binary is not sufficient.
+Navidrome themes are compiled into the web UI. Installing this theme therefore requires either using the prebuilt Docker image published by this repository or building Navidrome from source; copying the files into an already-installed binary is not sufficient.
 
-主题基于 Navidrome 的 Material UI v4 结构，并已在 **Navidrome 0.62.0** 上完成构建验证。Navidrome 会将主题编译进 Web UI，因此必须重新编译源码，不能只把文件复制到现有安装目录。
+主题基于 Navidrome 的 Material UI v4 结构，并通过 GitHub Actions 自动跟踪构建最新的官方 Navidrome 镜像（已验证 **0.62.0 – 0.65.0**）。Navidrome 会将主题编译进 Web UI，因此推荐使用本仓库自动发布的 Docker 镜像，或从源码重新编译，不能只把文件复制到现有安装目录。
 
-## Installation / 安装
+## Docker Deployment (Recommended) / Docker 部署（推荐）
+
+GitHub Actions checks daily for new Navidrome releases and automatically builds & publishes a Docker image containing the **Pelican Farm** theme to GitHub Container Registry:
+
+```text
+ghcr.io/aluluvip/navidrome-pelican-farm-theme:latest
+```
+
+See [docker-compose.example.yml](docker-compose.example.yml) for a ready-to-use Compose file. To update to newer Navidrome releases without losing the theme, simply pull the latest image and recreate the container:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+## Installation from Source / 从源码手动安装
 
 1. Check out the Navidrome source version matching your installation.
 
-2. Copy the files into the corresponding theme directory:
-
-   ```text
-   ui/src/themes/stardewValley.js
-   ui/src/themes/stardewValley.css.js
-   ui/src/themes/assets/farm-sunrise.png
-   ```
-
-3. Register the theme in `ui/src/themes/index.js`. For Navidrome 0.62.0, the included patch can be applied from the Navidrome repository root:
+2. Apply the theme files and register the theme automatically:
 
    ```bash
-   git apply /path/to/navidrome-pelican-farm-theme/index.patch
+   node /path/to/navidrome-pelican-farm-theme/scripts/apply-theme.mjs /path/to/navidrome
    ```
 
-   If the patch does not match a newer Navidrome release, add these lines manually:
+   Or copy the files manually (`ui/src/themes/stardewValley.js`, `ui/src/themes/stardewValley.css.js`, `ui/src/themes/assets/farm-sunrise.png`) and register `StardewValleyTheme` in `ui/src/themes/index.js`.
 
-   ```js
-   import StardewValleyTheme from "./stardewValley";
-   ```
+3. Follow the [official Navidrome build instructions](https://www.navidrome.org/docs/developers/creating-themes/) to build the UI and server.
 
-   ```js
-   export default {
-     // ...existing themes
-     StardewValleyTheme,
-   };
-   ```
-
-4. Follow the [official Navidrome build instructions](https://www.navidrome.org/docs/developers/creating-themes/) to build the UI and server.
-
-5. Start Navidrome and select **Pelican Farm** in the theme selector. To make it the default for new browser sessions, add this to `navidrome.toml`:
+4. Start Navidrome and select **Pelican Farm** in the theme selector. To make it the default for new browser sessions, add this to `navidrome.toml`:
 
    ```toml
    DefaultTheme = "Pelican Farm"
