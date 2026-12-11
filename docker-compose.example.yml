@@ -8,7 +8,7 @@ services:
     environment:
       TZ: Asia/Shanghai
       ND_CONFIGFILE: /data/navidrome.toml
+      ND_MUSICFOLDER: /music
     volumes:
       - ./data:/data
-      # Keep the same in-container music path if migrating an existing navidrome.db
-      - /volume1/music:/volume1/music:ro
+      - /volume1/music:/music:ro
